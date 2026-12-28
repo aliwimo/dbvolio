@@ -3,6 +3,7 @@ import { Show } from "solid-js";
 import { useCommandKeybindingLabel } from "../keymap/format-command-keybinding";
 import { useProjectStore } from "../projects/project-store";
 import { Button } from "../../shared/ui";
+import { DbvolioBadge } from "./DbvoilioBadge";
 
 export function ProjectHeaderBadge() {
   const projectName = () => useProjectStore((s) => s.projectName);
@@ -18,16 +19,7 @@ export function ProjectHeaderBadge() {
   return (
     <Show
       when={projectName()}
-      fallback={
-        <div class="inline-flex min-w-0 select-none items-center gap-2" aria-hidden>
-          <span class="inline-flex size-[22px] shrink-0 items-center justify-center rounded-md bg-(--accent-soft) text-(--accent)">
-            DB
-          </span>
-          <span class="hidden shrink-0 text-[13px] font-semibold tracking-[-0.03em] text-(--text) min-[761px]:inline">
-            dbvolio
-          </span>
-        </div>
-      }
+      fallback={<DbvolioBadge />}
     >
       <div class="group inline-flex min-w-0 max-w-[min(160px,42vw)] items-center gap-1.5 rounded-lg border border-transparent bg-transparent py-1 pr-1 pl-1.5 transition-[background,border-color] duration-120 ease-out hover:border-[color-mix(in_srgb,var(--border)_70%,transparent)] hover:bg-[color-mix(in_srgb,var(--bg-subtle)_92%,var(--border))] focus-within:border-[color-mix(in_srgb,var(--border)_70%,transparent)] focus-within:bg-[color-mix(in_srgb,var(--bg-subtle)_92%,var(--border))] min-[761px]:max-w-[min(280px,38vw)]">
         <Show
