@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-28
+### Added
+- Added `CHANGELOG.md` with initial feature history and pre-merge update policy.
+
 ## [0.4.4] - 2026-12-28
 ### Added
 - **Project workspace**: Open folders or single `.dbml` files, recent projects list, file explorer, multi-tab editor with dirty-state tracking, diagram root entry-point selector, and Go to File quick pick (`⌘/Ctrl+P`).
