@@ -144,6 +144,7 @@ function SettingToggleButton(props: {
     <Button
       variant={props.enabled ? "default" : "outline"}
       size="sm"
+      class="rounded-full px-3"
       onClick={props.onToggle}
     >
       {props.enabled ? "Enabled" : "Disabled"}
@@ -287,13 +288,13 @@ export function AppSettings() {
                   Switch between light and dark color schemes.
                 </div>
               </div>
-              <div class="inline-flex items-center gap-1 rounded-lg border border-(--border) bg-(--bg-subtle) p-0.5">
+              <div class="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/80 p-0.5">
                 <Button
                   variant={theme() === "light" ? "secondary" : "ghost"}
                   size="sm"
                   class={
                     theme() === "light"
-                      ? "bg-(--bg-panel) shadow-2xs"
+                      ? "bg-card shadow-2xs"
                       : undefined
                   }
                   onClick={() => setTheme("light")}
@@ -306,7 +307,7 @@ export function AppSettings() {
                   size="sm"
                   class={
                     theme() === "dark"
-                      ? "bg-(--bg-panel) shadow-2xs"
+                      ? "bg-card shadow-2xs"
                       : undefined
                   }
                   onClick={() => setTheme("dark")}

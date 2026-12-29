@@ -1,27 +1,119 @@
 @import "../../../shared/styles/global.css";
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-surface);
+  --color-accent-foreground: var(--accent-surface-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-terminal: var(--terminal);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 :root,
 [data-theme="light"] {
-  --bg-app: #f7f7f8;
-  --bg-panel: #ffffff;
-  --bg-elevated: #f7f7f8;
-  --bg-subtle: #f1f1f3;
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  /* Servolio palette */
+  --background: hsl(220 14% 96%);
+  --foreground: hsl(220 18% 10%);
+
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(220 16% 16%);
+  --sidebar-border: hsl(220 14% 91%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(220 18% 10%);
+
+  --hero: hsl(220 16% 10%);
+  --hero-foreground: hsl(0 0% 99%);
+
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(220 18% 10%);
+
+  --primary: hsl(220 16% 11%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  --secondary: hsl(220 14% 95%);
+  --secondary-foreground: hsl(220 16% 16%);
+
+  --muted: hsl(220 14% 95%);
+  --muted-foreground: hsl(220 9% 46%);
+
+  --accent-surface: hsl(220 14% 92%);
+  --accent-surface-foreground: hsl(220 18% 10%);
+
+  --destructive: hsl(0 72% 50%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --success: hsl(152 68% 34%);
+  --success-foreground: hsl(0 0% 100%);
+
+  --warning: hsl(36 90% 44%);
+  --warning-foreground: hsl(0 0% 100%);
+
+  --info: hsl(212 88% 48%);
+  --info-foreground: hsl(0 0% 100%);
+
+  --terminal: hsl(220 14% 97%);
+  --terminal-foreground: hsl(220 18% 12%);
+
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 13% 87%);
+  --ring: hsl(220 16% 18%);
+
+  /* Legacy dbvolio aliases mapped to servolio tokens */
+  --bg-app: var(--background);
+  --bg-panel: var(--card);
+  --bg-elevated: var(--background);
+  --bg-subtle: var(--secondary);
   --table-row-stripe: transparent;
   --table-row-hover: var(--bg-subtle);
-  --border: #ececee;
-  --border-strong: #dcdce1;
-  --text: #1c1c1f;
-  --text-muted: #73737c;
-  --accent: #111111;
-  --accent-hover: #2a2a2e;
-  --accent-foreground: #ffffff;
-  --accent-soft: #f1f1f3;
-  --danger: #d14343;
-  --success: #1f8a4c;
-  --warning: #a16207;
+  --border-strong: var(--input);
+  --text: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --accent: var(--primary);
+  --accent-hover: hsl(220 16% 18%);
+  --accent-foreground: var(--primary-foreground);
+  --accent-soft: var(--secondary);
+  --danger: var(--destructive);
   --shadow-sm: 0 1px 1px rgba(24, 24, 27, 0.04);
   --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.1);
-  --radius: 8px;
   --header-height: 44px;
   --panel-topbar-height: 38px;
   --status-height: 24px;
@@ -29,30 +121,74 @@
   --inspector-width: 300px;
 }
 
+.dark,
 [data-theme="dark"] {
-  --bg-app: #121214;
-  --bg-panel: #18181b;
-  --bg-elevated: #1c1c1f;
-  --bg-subtle: #242428;
+  color-scheme: dark;
+
+  --background: hsl(222 16% 7%);
+  --foreground: hsl(216 20% 95%);
+
+  --sidebar: hsl(222 16% 9.5%);
+  --sidebar-foreground: hsl(216 18% 90%);
+  --sidebar-border: hsl(222 13% 16%);
+
+  --card: hsl(222 14% 11%);
+  --card-foreground: hsl(216 20% 95%);
+
+  --hero: hsl(222 15% 15%);
+  --hero-foreground: hsl(0 0% 98%);
+
+  --popover: hsl(222 14% 12.5%);
+  --popover-foreground: hsl(216 20% 95%);
+
+  --primary: hsl(0 0% 96%);
+  --primary-foreground: hsl(222 16% 10%);
+
+  --secondary: hsl(222 13% 15.5%);
+  --secondary-foreground: hsl(216 18% 92%);
+
+  --muted: hsl(222 13% 14.5%);
+  --muted-foreground: hsl(220 10% 58%);
+
+  --accent-surface: hsl(222 13% 18%);
+  --accent-surface-foreground: hsl(216 20% 96%);
+
+  --destructive: hsl(0 70% 58%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --success: hsl(152 65% 46%);
+  --success-foreground: hsl(155 60% 6%);
+
+  --warning: hsl(38 92% 56%);
+  --warning-foreground: hsl(38 80% 8%);
+
+  --info: hsl(212 88% 64%);
+  --info-foreground: hsl(214 70% 8%);
+
+  --terminal: hsl(222 18% 6%);
+  --terminal-foreground: hsl(216 20% 93%);
+
+  --border: hsl(222 12% 17.5%);
+  --input: hsl(222 12% 22%);
+  --ring: hsl(216 20% 80%);
+
+  /* Legacy dbvolio aliases mapped to servolio tokens */
+  --bg-app: var(--background);
+  --bg-panel: var(--card);
+  --bg-elevated: var(--popover);
+  --bg-subtle: var(--secondary);
   --table-row-stripe: transparent;
   --table-row-hover: var(--bg-subtle);
-  --border: #2a2a2e;
-  --border-strong: #3a3a40;
-  --text: #ececef;
-  --text-muted: #8d8d96;
-  --accent: #f4f4f5;
+  --border-strong: var(--input);
+  --text: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --accent: var(--primary);
   --accent-hover: #ffffff;
-  --accent-foreground: #111111;
+  --accent-foreground: var(--primary-foreground);
   --accent-soft: rgba(244, 244, 245, 0.12);
-  --danger: #f07171;
-  --success: #5dbe86;
-  --warning: #d4a24c;
+  --danger: var(--destructive);
   --shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
-}
-
-* {
-  box-sizing: border-box;
 }
 
 html,
@@ -60,38 +196,64 @@ body,
 #root {
   margin: 0;
   height: 100%;
-  background: var(--bg-app);
-  color: var(--text);
-  font-family:
-    "Inter Variable",
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: 13px;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   line-height: 1.45;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-:focus {
-  outline: none;
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
 }
 
-:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
-  outline-offset: 1px;
+* {
+  border-color: var(--border);
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
+@layer base {
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ring) 65%, transparent);
+    outline-offset: 1px;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  button {
+    color: inherit;
+  }
 }
 
-input,
-select,
-button {
-  color: inherit;
+/* Subtle native-feeling scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 25%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
 }

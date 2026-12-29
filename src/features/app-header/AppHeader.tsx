@@ -11,7 +11,7 @@ export function AppHeader() {
   const projectRoot = () => useProjectStore((s) => s.projectRoot);
 
   return (
-    <header class="flex h-(--header-height) min-w-0 shrink-0 items-center gap-3 border-b border-(--border) bg-[color-mix(in_srgb,var(--bg-panel)_94%,var(--bg-app))] px-3">
+    <header class="flex h-(--header-height) min-w-0 shrink-0 items-center gap-3 border-b border-border/80 bg-card/90 backdrop-blur-xs px-3">
       <div class="flex min-w-0 flex-auto items-center justify-start">
         <ProjectHeaderBadge />
       </div>

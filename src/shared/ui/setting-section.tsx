@@ -27,19 +27,19 @@ export function SettingSection(props: SettingSectionProps) {
   return (
     <section
       id={props.id}
-      class="scroll-mt-4 rounded-2xl border border-(--border) bg-(--bg-panel) text-(--text) shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+      class="scroll-mt-4 rounded-2xl border border-border bg-card text-card-foreground shadow-xs"
     >
       <div
         class={`flex flex-col gap-1 px-5 py-4 ${
-          props.children ? "border-b border-(--border)/70" : ""
+          props.children ? "border-b border-border/70" : ""
         } ${props.actions ? "sm:flex-row sm:items-center sm:justify-between sm:gap-4" : ""}`}
       >
         <div class="min-w-0">
-          <h2 class="m-0 text-sm font-semibold leading-none tracking-tight text-(--text)">
+          <h2 class="m-0 text-sm font-semibold leading-none tracking-tight text-foreground">
             {props.title}
           </h2>
           <Show when={props.description}>
-            <p class="m-0 mt-1 text-xs text-(--text-muted)">
+            <p class="m-0 mt-1 text-xs text-muted-foreground">
               {props.description}
             </p>
           </Show>
@@ -68,9 +68,9 @@ export function SettingRow(props: SettingRowProps) {
   return (
     <div class="flex items-center justify-between gap-4 px-5 py-3">
       <div class="min-w-0">
-        <div class="text-xs font-medium text-(--text)">{props.title}</div>
+        <div class="text-xs font-medium text-foreground">{props.title}</div>
         <Show when={props.description}>
-          <div class="mt-0.5 text-xs text-(--text-muted)">
+          <div class="mt-0.5 text-xs text-muted-foreground">
             {props.description}
           </div>
         </Show>
