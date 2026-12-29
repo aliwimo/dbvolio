@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-29
+### Added
+- Added architecture and design documentation standards.
+
+### Changed
+- Updated application icons and redesigned the settings view layout.
+- Migrated UI components and app header to Tailwind utility classes.
+
 ## [0.4.5] - 2026-12-28
 ### Added
 - Added `CHANGELOG.md` with initial feature history and pre-merge update policy.

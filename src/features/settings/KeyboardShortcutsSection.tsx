@@ -1,15 +1,28 @@
-import { createSignal, createMemo, onCleanup, onMount, For, Show } from "solid-js";
+import { Search } from "lucide-solid";
+import {
+  createMemo,
+  createSignal,
+  For,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
+import {
+  Button,
+  Input,
+  SettingSection,
+  SettingSectionAction,
+} from "../../shared/ui";
 import { COMMAND_DEFINITIONS } from "../keymap/commands";
 import {
   formatKeybinding,
   keybindingFromKeyboardEvent,
 } from "../keymap/default-keybindings";
+import { useKeymapStore } from "../keymap/keymap-store";
 import {
   findConflictingCommand,
   getEffectiveKeybinding,
 } from "../keymap/resolve-keybindings";
-import { useKeymapStore } from "../keymap/keymap-store";
-import { Button, Input } from "../../shared/ui";
 
 export function KeyboardShortcutsSection() {
   const overrides = () => useKeymapStore((s) => s.overrides);
@@ -21,7 +34,9 @@ export function KeyboardShortcutsSection() {
   const stopRecording = useKeymapStore.getState().stopRecording;
 
   const [query, setQuery] = createSignal("");
-  const [conflictMessage, setConflictMessage] = createSignal<string | null>(null);
+  const [conflictMessage, setConflictMessage] = createSignal<string | null>(
+    null,
+  );
 
   const filtered = createMemo(() => {
     const q = query().trim().toLowerCase();
@@ -30,7 +45,7 @@ export function KeyboardShortcutsSection() {
       (cmd) =>
         cmd.title.toLowerCase().includes(q) ||
         cmd.category.toLowerCase().includes(q) ||
-        cmd.id.toLowerCase().includes(q)
+        cmd.id.toLowerCase().includes(q),
     );
   });
 
@@ -60,7 +75,7 @@ export function KeyboardShortcutsSection() {
     const conflict = findConflictingCommand(binding, overrides(), recId);
     if (conflict) {
       setConflictMessage(
-        `Already bound to “${COMMAND_DEFINITIONS.find((c) => c.id === conflict)?.title ?? conflict}”. Press Esc to cancel.`
+        `Already bound to “${COMMAND_DEFINITIONS.find((c) => c.id === conflict)?.title ?? conflict}”. Press Esc to cancel.`,
       );
       return;
     }
@@ -76,90 +91,87 @@ export function KeyboardShortcutsSection() {
   });
 
   return (
-    <div class="settings-section">
-      <div class="settings-header-row">
-        <div>
-          <h3 class="settings-section-title">Keyboard Shortcuts</h3>
-          <p class="settings-section-hint">
-            Click any shortcut to record a new key combination. Press Backspace to
-            clear.
-          </p>
-        </div>
-        <Button variant="outline" size="sm" onClick={resetAllOverrides}>
+    <SettingSection
+      id="settings-shortcuts"
+      title="Keyboard Shortcuts"
+      description="Click a shortcut to record a new key combination. Press Backspace to clear."
+      contentClass="divide-y divide-(--border)/80 p-0"
+      actions={
+        <SettingSectionAction onClick={resetAllOverrides}>
           Reset all
-        </Button>
-      </div>
-
-      <div class="settings-shortcuts-search">
-        <Input
-          class="settings-input"
-          placeholder="Filter shortcuts…"
-          value={query()}
-          onInput={(e) => setQuery(e.currentTarget.value)}
-        />
-      </div>
-
-      <Show when={conflictMessage()}>
-        <div class="settings-shortcuts-conflict" role="alert">
-          {conflictMessage()}
+        </SettingSectionAction>
+      }
+    >
+      <div class="px-5 py-3">
+        <div class="relative">
+          <Search
+            size={13}
+            class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-(--text-muted)"
+          />
+          <Input
+            class="h-8 w-full pl-8 text-xs"
+            placeholder="Filter shortcuts…"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
         </div>
-      </Show>
-
-      <div class="settings-shortcuts-list">
-        <For each={filtered()}>
-          {(cmd) => {
-            const binding = () => getEffectiveKeybinding(cmd.id, overrides());
-            const isRecording = () => recordingCommandId() === cmd.id;
-            const hasOverride = () => cmd.id in overrides();
-
-            return (
-              <div class="settings-shortcut-row">
-                <div class="settings-shortcut-info">
-                  <span class="settings-shortcut-category">{cmd.category}</span>
-                  <span class="settings-shortcut-title">{cmd.title}</span>
-                </div>
-                <div class="settings-shortcut-actions">
-                  <button
-                    type="button"
-                    class={`btn btn-sm settings-shortcut-key ${isRecording() ? "recording" : ""}`}
-                    onClick={() => {
-                      if (isRecording()) {
-                        stopRecording();
-                        setConflictMessage(null);
-                      } else {
-                        startRecording(cmd.id);
-                        setConflictMessage(null);
-                      }
-                    }}
-                  >
-                    <Show
-                      when={!isRecording()}
-                      fallback={<span>Press keys…</span>}
-                    >
-                      <Show
-                        when={binding()}
-                        fallback={<span class="settings-shortcut-unset">Unset</span>}
-                      >
-                        <kbd>{formatKeybinding(binding()!)}</kbd>
-                      </Show>
-                    </Show>
-                  </button>
-                  <Show when={hasOverride()}>
-                    <button
-                      type="button"
-                      class="btn-icon btn-icon-xs"
-                      title="Reset to default"
-                      onClick={() => resetOverride(cmd.id)}
-                    >
-                      ×
-                    </button>
-                  </Show>
-                </div>
-              </div>
-            );
-          }}
-        </For>
+        <Show when={conflictMessage()}>
+          <div
+            class="mt-2 rounded-md border border-(--danger)/40 bg-(--danger)/10 px-3 py-1.5 text-xs text-(--danger)"
+            role="alert"
+          >
+            {conflictMessage()}
+          </div>
+        </Show>
       </div>
-    </div>
+
+      <For each={filtered()}>
+        {(cmd) => {
+          const binding = () => getEffectiveKeybinding(cmd.id, overrides());
+          const isRecording = () => recordingCommandId() === cmd.id;
+          const hasOverride = () => cmd.id in overrides();
+
+          return (
+            <div class="flex items-center justify-between gap-4 px-5 py-3">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-(--text)">{cmd.title}</div>
+                <div class="text-xs text-(--text-muted)">{cmd.category}</div>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <Button
+                  variant={isRecording() ? "default" : "secondary"}
+                  size="sm"
+                  class="font-mono text-[11px]"
+                  onClick={() => {
+                    if (isRecording()) {
+                      stopRecording();
+                      setConflictMessage(null);
+                    } else {
+                      startRecording(cmd.id);
+                      setConflictMessage(null);
+                    }
+                  }}
+                >
+                  <Show when={!isRecording()} fallback="Press keys… (Esc)">
+                    <Show when={binding()} fallback="Unset">
+                      {formatKeybinding(binding()!)}
+                    </Show>
+                  </Show>
+                </Button>
+                <Show when={hasOverride()}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => resetOverride(cmd.id)}
+                  >
+                    Reset
+                  </Button>
+                </Show>
+              </div>
+            </div>
+          );
+        }}
+      </For>
+    </SettingSection>
   );
 }

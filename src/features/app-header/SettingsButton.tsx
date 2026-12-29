@@ -4,18 +4,20 @@ import { useUiStore } from "../../shared/stores/ui-store";
 import { Button } from "../../shared/ui";
 
 export function SettingsButton() {
-  const openSettings = useUiStore.getState().openSettings;
+  const settingsOpen = () => useUiStore((s) => s.settingsOpen);
+  const toggleSettings = useUiStore.getState().toggleSettings;
   const settingsShortcut = () => useCommandKeybindingLabel("settings.open");
 
   return (
     <Button
-      variant="ghost"
+      variant={settingsOpen() ? "secondary" : "ghost"}
       size="icon"
       title={
         settingsShortcut() ? `Settings (${settingsShortcut()})` : "Settings"
       }
       aria-label="Settings"
-      onClick={openSettings}
+      aria-pressed={settingsOpen()}
+      onClick={toggleSettings}
     >
       <Settings size={15} />
     </Button>

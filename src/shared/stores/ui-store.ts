@@ -103,6 +103,7 @@ export const useUiStore = createStoreFactory<UiState>((set, get) => ({
   setTheme: (theme) => {
     localStorage.setItem("dbvolio-theme", theme);
     document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
     set({ theme });
   },
 
@@ -164,3 +165,4 @@ export const useUiStore = createStoreFactory<UiState>((set, get) => ({
 }));
 
 document.documentElement.dataset.theme = initialTheme;
+document.documentElement.classList.toggle("dark", initialTheme === "dark");

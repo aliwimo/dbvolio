@@ -2,7 +2,6 @@ import { FileText, FolderOpen, X } from "lucide-solid";
 import { Show } from "solid-js";
 import { useCommandKeybindingLabel } from "../keymap/format-command-keybinding";
 import { useProjectStore } from "../projects/project-store";
-import { Button } from "../../shared/ui";
 import { DbvolioBadge } from "./DbvoilioBadge";
 
 export function ProjectHeaderBadge() {
@@ -21,33 +20,32 @@ export function ProjectHeaderBadge() {
       when={projectName()}
       fallback={<DbvolioBadge />}
     >
-      <div class="group inline-flex min-w-0 max-w-[min(160px,42vw)] items-center gap-1.5 rounded-lg border border-transparent bg-transparent py-1 pr-1 pl-1.5 transition-[background,border-color] duration-120 ease-out hover:border-[color-mix(in_srgb,var(--border)_70%,transparent)] hover:bg-[color-mix(in_srgb,var(--bg-subtle)_92%,var(--border))] focus-within:border-[color-mix(in_srgb,var(--border)_70%,transparent)] focus-within:bg-[color-mix(in_srgb,var(--bg-subtle)_92%,var(--border))] min-[761px]:max-w-[min(280px,38vw)]">
+      <div class="group inline-flex h-7 min-w-0 max-w-[min(160px,42vw)] items-center gap-1.5 rounded-full border border-border/80 bg-secondary/60 px-2.5 text-xs font-medium text-foreground transition-colors hover:border-foreground/15 hover:bg-accent/70 focus-within:border-foreground/15 focus-within:bg-accent/70 min-[761px]:max-w-[min(280px,38vw)]">
         <Show
           when={projectScope() === "file"}
           fallback={
             <FolderOpen
-              size={14}
-              class="ml-0.5 shrink-0 text-(--text-muted)"
+              size={13}
+              class="shrink-0 text-muted-foreground"
               aria-hidden
             />
           }
         >
           <FileText
-            size={14}
-            class="ml-0.5 shrink-0 text-(--text-muted)"
+            size={13}
+            class="shrink-0 text-muted-foreground"
             aria-hidden
           />
         </Show>
         <span
-          class="min-w-0 flex-1 truncate text-xs font-medium text-(--text)"
+          class="min-w-0 flex-1 truncate text-xs font-medium text-foreground"
           title={projectName() ?? ""}
         >
           {projectName()}
         </span>
-        <Button
-          variant="ghost"
-          size="icon"
-          class="size-6 shrink-0 opacity-70 transition-opacity duration-120 ease-out [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
+        <button
+          type="button"
+          class="-mr-1 hidden h-4 w-4 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground group-hover:inline-flex group-focus-within:inline-flex"
           aria-label={closeLabel()}
           title={closeTitle()}
           onClick={() =>
@@ -57,8 +55,8 @@ export function ProjectHeaderBadge() {
             })
           }
         >
-          <X size={14} />
-        </Button>
+          <X size={12} />
+        </button>
       </div>
     </Show>
   );
